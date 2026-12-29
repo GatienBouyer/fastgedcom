@@ -110,6 +110,19 @@ class TestTrueLine(unittest.TestCase):
         expected_output2 = TrueLine(1, "NOTE", "This is a single line text")
         self.assertEqual(note_line2, expected_output2)
 
+    def test_clear_payload_with_cont(self) -> None:
+        mime = TrueLine(2, "MIME", "text/markdown")
+        note = TrueLine(1, "NOTE", "First", [TrueLine(2, "CONT", "Second"), mime])
+        note.payload_with_cont = ""
+        self.assertEqual(note, TrueLine(1, "NOTE", "", [mime]))
+
+    def test_set_payload_with_trailing_newline(self) -> None:
+        for ending in ("\n", "\r", "\r\n"):
+            with self.subTest(ending=ending):
+                note = TrueLine(1, "NOTE")
+                note.payload_with_cont = "Text" + ending
+                self.assertEqual(note.payload_with_cont, "Text\n")
+
 
 class TestFakeLine(unittest.TestCase):
     def test_get_sub_line(self) -> None:

@@ -270,6 +270,8 @@ class TrueLine(Line):
     @payload_with_cont.setter
     def payload_with_cont(self, payload: str) -> None:
         text_lines = payload.splitlines()
+        if not text_lines or payload.endswith(("\n", "\r")):
+            text_lines.append("")
         self.payload = text_lines[0]
         new_sub_lines = [TrueLine(self.level + 1, "CONT", text_line) for text_line in text_lines[1:]]
         for sub_line in self.sub_lines:
